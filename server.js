@@ -18,12 +18,35 @@ async function count(pet) {
 }
 
 app.get('/', async (req, res) => {
-  res.send(`<h1>${title} Voting</h1><p>Version: ${version}</p>
+  const cats = await count('cats');
+  const dogs = await count('dogs');
+  res.send(`<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${title}</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #eef2ff; display: flex;
+         justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+  .card { background: white; padding: 32px 40px; border-radius: 16px; text-align: center;
+          box-shadow: 0 8px 24px rgba(0,0,0,.1); }
+  button { font-size: 20px; padding: 24px 28px; margin: 8px; border: 0; border-radius: 12px;
+           color: white; cursor: pointer; }
+  button span { display: block; font-size: 48px; }
+  button b { display: block; font-size: 32px; margin-top: 8px; }
+  .cats { background: #f97316; }
+  .dogs { background: #2563eb; }
+  button:hover { opacity: .85; }
+  small { color: #666; }
+</style>
+<div class="card">
+  <h1>${title} Voting</h1>
+  <p>Pick your favourite</p>
   <form method="post" action="/vote">
-    <button name="pet" value="cats">Vote Cats</button>
-    <button name="pet" value="dogs">Vote Dogs</button>
+    <button class="cats" name="pet" value="cats"><span>&#128049;</span>Vote Cats<b>${cats}</b></button>
+    <button class="dogs" name="pet" value="dogs"><span>&#128054;</span>Vote Dogs<b>${dogs}</b></button>
   </form>
-  <p>Cats: ${await count('cats')} | Dogs: ${await count('dogs')}</p>`);
+  <small>Version: ${version}</small>
+</div>`);
 });
 
 app.post('/vote', async (req, res) => {
