@@ -18,7 +18,7 @@ async function count(pet) {
 }
 
 app.get('/', async (req, res) => {
-  res.send(`<h1>${title}</h1><p>Version: ${version}</p>
+  res.send(`<h1>${title} Voting</h1><p>Version: ${version}</p>
   <form method="post" action="/vote">
     <button name="pet" value="cats">Vote Cats</button>
     <button name="pet" value="dogs">Vote Dogs</button>
