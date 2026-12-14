@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: catsvsdogs
+spec:
+  replicas: 4
+  selector:
+    matchLabels:
+      app: catsvsdogs
+  template:
+    metadata:
+      labels:
+        app: catsvsdogs
+    spec:
+      containers:
+        - name: catsvsdogs
+          image: hannajoshy/catsvsdogs:v2
+          ports:
+            - containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: app-config
+            - secretRef:
+                name: db-secret
+          resources:
+            requests:
+              cpu: 100m
+              memory: 64Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 3000

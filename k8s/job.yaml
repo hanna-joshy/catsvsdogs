@@ -1,0 +1,12 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: app-check-job
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: check
+          image: hannajoshy/catsvsdogs:v2
+          command: ["sh", "-c", "wget -qO- http://catsvsdogs-service/health && echo ' One-time app check done'"]

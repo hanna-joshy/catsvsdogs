@@ -1,0 +1,15 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cleanup-cronjob
+spec:
+  schedule: "*/1 * * * *"
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: cleanup
+              image: hannajoshy/catsvsdogs:v2
+              command: ["sh", "-c", "echo Cleaning temporary files; rm -rf /tmp/*.log; echo Cleanup done"]
